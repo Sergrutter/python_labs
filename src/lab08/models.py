@@ -53,7 +53,10 @@ def student_age(rec, today=None):
     validate_student(rec)
 
     birth = date.fromisoformat(rec['birthdate'])
-    today = today or date.today()
+    
+    today = date.today()
+    if not isinstance(today, date):
+        raise ValueError('today должен быть датой')
 
     age = today.year - birth.year
 
